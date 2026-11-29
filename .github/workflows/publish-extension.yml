@@ -1,0 +1,37 @@
+name: Publish Extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Extension to publish (color-picker, joplin, or language id e.g. python)
+        required: true
+        type: string
+      version:
+        description: Version for a single language build
+        required: false
+        type: string
+        default: '1.0.0'
+      source_ref:
+        description: Reviewed CresoEdit source branch, tag or commit
+        required: true
+        type: string
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extension-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    uses: cresohq/cresoedit/.github/workflows/extension-release.yml@main
+    with:
+      package: ${{ inputs.package }}
+      version: ${{ inputs.version }}
+      source_ref: ${{ inputs.source_ref }}
+      public_key: ${{ vars.CRESO_ADDON_PUBLIC_KEY }}
+    secrets:
+      signing_key: ${{ secrets.CRESO_ADDON_PRIVATE_KEY }}
