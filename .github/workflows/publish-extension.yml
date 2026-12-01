@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: Extension to publish (color-picker, joplin, or language id e.g. python)
+        description: Extension to publish (color-picker, image-editor, joplin, or language id e.g. python)
         required: true
         type: string
       version:
@@ -63,6 +63,10 @@ jobs:
             color-picker)
               rustup toolchain install --no-self-update
               ./scripts/package-color-picker.sh dist/extensions
+              ;;
+            image-editor)
+              rustup toolchain install --no-self-update
+              ./scripts/package-image-editor.sh dist/extensions
               ;;
             joplin)
               rustup toolchain install --no-self-update
