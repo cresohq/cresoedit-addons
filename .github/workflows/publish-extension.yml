@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: Extension to publish (color-picker, image-editor, joplin, or language id e.g. python)
+        description: Extension to publish (color-picker, image-editor, joplin, pdf-viewer, or language id e.g. python)
         required: true
         type: string
       version:
@@ -71,6 +71,10 @@ jobs:
             joplin)
               rustup toolchain install --no-self-update
               bash scripts/package-joplin-extension.sh dist/extensions
+              ;;
+            pdf-viewer)
+              rustup toolchain install --no-self-update
+              ./scripts/package-pdf-viewer.sh dist/extensions
               ;;
             *)
               tools="$RUNNER_TEMP/extension-tools"
