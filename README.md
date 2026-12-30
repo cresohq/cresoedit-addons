@@ -4,17 +4,19 @@ Signed extension packages and the authenticated catalog for [CresoEdit](https://
 
 - Branch `addon-catalog` hosts `catalog-v2.json` (Ed25519-signed envelope, payload schema `1`).
 - GitHub Releases hold the ZIP assets (`addon-<id>-v<version>`).
-- Publish via **Actions → Publish Extension** (needs `CRESO_ADDON_PRIVATE_KEY` and `CRESO_ADDON_PUBLIC_KEY`).
+- `submissions/<id>.toml` names the repository and the reviewed commit of each extension. Merging a changed commit builds, signs, and publishes it. [Submit your own](submissions/README.md).
+- Language packs, and manual reruns: **Actions → Publish Extension**.
 
-Packages are built from reviewed `cresohq/cresoedit` source; this repository only stores artifacts and the catalog.
+This repository stores only the submissions, the packages, and the catalog. CresoEdit's own extensions are built from [`cresohq/cresoedit-extensions`](https://github.com/cresohq/cresoedit-extensions), language packs from [`cresohq/cresoedit`](https://github.com/cresohq/cresoedit). Community extensions come from the repository of their author.
 
 ## License
 
-The files in this repository and the native extension packages built from
-`cresohq/cresoedit` (Color Picker, Image Editor, Joplin, PDF Viewer) are
+The files in this repository and CresoEdit's own extensions (`creso.*`) are
 licensed under the [GNU General Public License v3.0 or later](LICENSE), like
-CresoEdit itself. Their source is the matching tagged commit of
-[`cresohq/cresoedit`](https://github.com/cresohq/cresoedit).
+CresoEdit itself. Their source is the commit in `submissions/`; earlier versions
+were built from [`cresohq/cresoedit`](https://github.com/cresohq/cresoedit).
+Community extensions have the license of their author, which is published next to
+each package.
 
 Third-party code inside a package keeps its own license:
 
