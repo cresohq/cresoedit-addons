@@ -1,0 +1,9 @@
+# Published by CresoEdit's maintainer. See AGENTS.md in the repository below.
+id = "creso.pdf-viewer"
+repository = "https://github.com/cresohq/cresoedit-extensions"
+commit = "9b257356f3e606130a9c09ca58c171c2c239cff2"
+path = "extensions/pdf-viewer"
+license = "GPL-3.0-or-later"
+license_file = "LICENSE"
+author = "CresoEdit"
+contact = "@bwfront"
