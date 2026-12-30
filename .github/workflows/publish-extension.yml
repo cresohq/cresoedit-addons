@@ -5,8 +5,7 @@ on:
     inputs:
       package:
         description: >-
-          Extension from cresohq/cresoedit to publish (color-picker, image-editor, joplin,
-          pdf-viewer, or language id e.g. python). Leave empty for a submission.
+          Language pack to publish, by its ID such as python. Leave empty for a submission.
         required: false
         type: string
       submission:
@@ -31,7 +30,7 @@ on:
         default: main
       platforms:
         description: >-
-          Native extensions only. Use linux or windows to add those packages to a version
+          Community extensions only. Use linux or windows to add those packages to a version
           that is already published.
         required: false
         type: choice
@@ -58,4 +57,3 @@ jobs:
       public_key: ${{ vars.CRESO_ADDON_PUBLIC_KEY }}
     secrets:
       signing_key: ${{ secrets.CRESO_ADDON_PRIVATE_KEY }}
-      source_write_token: ${{ secrets.CRESO_RELEASE_RECORD_TOKEN }}
